@@ -59,7 +59,7 @@ class User
   end
 
   def self.find_create_or_update_by_team_and_slack_id!(team_id, user_id)
-    team = Team.where(team_id:).first || raise("Cannot find team ID #{team_id}")
+    team = Team.where(team_id:).first || raise(SlackInvite::TeamNotFoundError, "Cannot find team ID #{team_id}")
     User.where(team:, user_id:).first || User.create!(team:, user_id:)
   end
 

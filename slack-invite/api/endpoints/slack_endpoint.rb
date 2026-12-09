@@ -5,6 +5,8 @@ module Api
     class SlackEndpoint < Grape::API
       format :json
 
+      TEAM_NOT_FOUND_MESSAGE = "I can't find your team, please reinstall the app.".freeze
+
       namespace :slack do
         desc 'Respond to slash commands.'
         params do
@@ -32,6 +34,9 @@ module Api
                      end
 
           response.merge(response_type: 'ephemeral')
+        rescue SlackInvite::TeamNotFoundError => e
+          Api::Middleware.logger.info "#{e.message}."
+          { text: TEAM_NOT_FOUND_MESSAGE, response_type: 'ephemeral' }
         end
 
         desc 'Respond to interactive slack buttons and actions.'
@@ -103,6 +108,9 @@ module Api
               { text: "Sorry, I don't understand the `#{command.action}` command." }
             end
           end
+        rescue SlackInvite::TeamNotFoundError => e
+          Api::Middleware.logger.info "#{e.message}."
+          { text: TEAM_NOT_FOUND_MESSAGE }
         rescue StandardError => e
           { text: e.message }
         end

@@ -1,5 +1,6 @@
 ### Changelog
 
+* 2026/12/09: Respond with a quiet 405 to unsupported methods on `/api` without reporting an error, and respond quietly to Slack requests for teams that no longer exist - [@dblock](https://github.com/dblock).
 * 2026/11/20: Update rack to 3.2.9 - [@dblock](https://github.com/dblock).
 * 2026/11/20: Upgrade Ruby to 4.0.10 and update dependencies to their latest minor versions - [@dblock](https://github.com/dblock).
 * 2026/10/25: Redesign the website with concise invitation demonstrations, shared navigation, a fixed wavy background, responsive forms and expandable help while preserving the original artwork, installation, invitation, payment and privacy flows - [@dblock](https://github.com/dblock), [@Copilot](https://github.com/apps/copilot-swe-agent).
