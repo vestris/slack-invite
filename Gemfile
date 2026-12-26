@@ -4,7 +4,7 @@ ruby '4.0.10'
 
 gem 'faker'
 gem 'grape'
-gem 'hashie'
+gem 'hashie', '~> 6.0'
 gem 'irb'
 gem 'mongoid'
 gem 'mongoid-scroll'

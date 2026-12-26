@@ -126,7 +126,7 @@ GEM
     grape-swagger (2.3.0)
       grape (>= 2.1, < 5.0)
     hashdiff (2.0.1)
-    hashie (5.2.0)
+    hashie (6.1.0)
       logger
     http-accept (1.7.0)
     http-cookie (1.1.6)
@@ -402,7 +402,7 @@ DEPENDENCIES
   faraday-rack
   foreman
   grape
-  hashie
+  hashie (~> 6.0)
   hyperclient
   irb
   mongoid
