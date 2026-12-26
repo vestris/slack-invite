@@ -36,6 +36,7 @@ describe SlackInvite::Commands::Subscription, vcr: { cassette_name: 'slack/user_
 
   shared_examples_for 'subscription' do
     include_context 'stripe mock'
+
     context 'with a plan' do
       before do
         stripe_helper.create_plan(id: 'invite-yearly', amount: 999)
@@ -70,6 +71,7 @@ describe SlackInvite::Commands::Subscription, vcr: { cassette_name: 'slack/user_
     let!(:team) { Fabricate(:team, subscribed: true) }
 
     it_behaves_like 'subscription'
+
     context 'with another team' do
       let!(:team2) { Fabricate(:team) }
 

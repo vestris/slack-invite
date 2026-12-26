@@ -42,6 +42,7 @@ describe SlackInvite::App do
 
   context 'subscribed' do
     include_context 'stripe mock'
+
     let(:plan) { stripe_helper.create_plan(id: 'invite-yearly', amount: 999) }
     let(:customer) do
       Stripe::Customer.create(source: stripe_helper.generate_card_token, plan: plan.id, email: 'foo@bar.com')

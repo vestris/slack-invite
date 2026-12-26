@@ -1,5 +1,6 @@
 ### Changelog
 
+* 2026/12/26: Update dependencies to their latest minor versions - [@dblock](https://github.com/dblock).
 * 2026/12/09: Respond with a quiet 405 to unsupported methods on `/api` without reporting an error, and respond quietly to Slack requests for teams that no longer exist - [@dblock](https://github.com/dblock).
 * 2026/11/20: Update rack to 3.2.9 - [@dblock](https://github.com/dblock).
 * 2026/11/20: Upgrade Ruby to 4.0.10 and update dependencies to their latest minor versions - [@dblock](https://github.com/dblock).
