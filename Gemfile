@@ -48,5 +48,5 @@ group :test do
   gem 'stripe-ruby-mock', '~> 2.4.1', require: 'stripe_mock'
   gem 'timecop'
   gem 'vcr'
-  gem 'webmock'
+  gem 'webmock', '~> 6.0'
 end
